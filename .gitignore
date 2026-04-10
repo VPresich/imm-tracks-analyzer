@@ -1,0 +1,7 @@
+*.prj
+resources/
+*.asv
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
