@@ -3,3 +3,4 @@ clear;
 data = readLogFile();
 dataTable = struct2table(data);
 validTracks = getValidTracks(dataTable, 5);
+plotTracks(dataTable, validTracks);
