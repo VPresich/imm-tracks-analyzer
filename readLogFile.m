@@ -15,8 +15,8 @@ end
 headerLine = fgetl(fid);
 
 keys = strsplit(headerLine, '\t', 'CollapseDelimiters', false);
-keys = strtrim(keys);                 % убрать пробелы
-keys = erase(keys, char(13));         % убрать \r
+keys = strtrim(keys);                 
+keys = erase(keys, char(13));        
 
 data = struct([]);
 i = 1;
