@@ -42,7 +42,7 @@ function plotTracksWithTips(T, trackList)
             'HandleVisibility', 'off');
        
         try
-            s.DataTipTemplate.DataTipRows = buildToolTipRows(trackData);
+            s.DataTipTemplate.DataTipRows = buildToolTipRows(trackData, pointColors);
         catch ME
             warning('Errors in build tooltips for track %d: %s', track, ME.message);
         end

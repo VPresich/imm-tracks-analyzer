@@ -1,12 +1,11 @@
-function dtRows = buildToolTipRows(data)
+function dtRows = buildToolTipRows(data, pointColors)    
     fields = { ...
-        'TrackNum', 'Track', 0; ... 
-        'X', 'X', 2; ...
-        'Y', 'Y', 2; ...
-        'Z', 'Z', 2; ...
+        'X', 'X', 3; ...
+        'Y', 'Y', 3; ...
+        'Z', 'Z', 3; ...
         'probability', 'Probability', -1; ...
-        'speed', 'Speed', -1; ...
-        'Time', 'Time', 2; ...
+        'speed', 'Speed', 3; ...
+        'Time', 'Time', 4; ...
         'IMMconsistentValue', 'IMM Consistent Value', -1; ...
         'Kde', 'Kde', -1; ...
         'KdeWeighted', 'KdeWeighted', -1; ...
@@ -19,8 +18,20 @@ function dtRows = buildToolTipRows(data)
     };
     
     numFields = size(fields, 1);
-    tempRows = cell(1, numFields); 
-    count = 0;
+    numPoints = height(data);
+    tempRows = cell(1, numFields + 1);    
+    
+    tNum = data.TrackNum(1); 
+    headerStrings = strings(numPoints, 1);
+    
+    for j = 1:numPoints
+        c = pointColors(j, :);        
+        headerStrings(j) = sprintf('Track: %d  \\color[rgb]{%f,%f,%f}■■■', ...
+                                    tNum, c(1), c(2), c(3));
+    end   
+   
+    tempRows{1} = dataTipTextRow("", headerStrings);
+    count = 1;
 
     for i = 1:numFields
         key = fields{i, 1};
@@ -29,8 +40,8 @@ function dtRows = buildToolTipRows(data)
 
         if ismember(key, data.Properties.VariableNames)
             count = count + 1;
-            val = data.(key);             
-            
+            val = data.(key); 
+
             if isnumeric(val) || islogical(val)
                 numericVal = double(val);
             else
@@ -38,7 +49,6 @@ function dtRows = buildToolTipRows(data)
             end 
             
             displayData = string(val);             
-           
             isNum = ~isnan(numericVal);
             
             if any(isNum)                
@@ -46,8 +56,7 @@ function dtRows = buildToolTipRows(data)
                 if digits < 0, actualDigits = 2; end
                 formatStr = sprintf('%%.%df', actualDigits);                
                 displayData(isNum) = compose(formatStr, numericVal(isNum));
-            end            
-            
+            end  
             tempRows{count} = dataTipTextRow(string(label) + ": ", displayData);
         end
     end    
